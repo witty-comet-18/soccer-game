@@ -1,16 +1,19 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// STRIKE NINE — an original, fully offline soccer game (Node 22 entry, standard library only).
+// The playable game is this directory's game/ folder: plain static files a desktop browser loads
+// with no build step and no network request (game/index.html plus ES modules under game/src/ —
+// config.js, input.js, physics.js, ai.js, match.js, render.js, main.js — and game/style.css).
+// Two teams play a 90-minute match on a striped canvas pitch: the human controls the home side
+// (WASD/arrows to move, mouse aims, Space/click shoots, E passes, R restarts) against a simple AI
+// team, with kickoff, dribbling, passing, shooting, a scoreboard and match clock, goal banners,
+// half time, and a full-time screen. Deterministic screenshot scenes render from the URL query
+// (?shot=start|play|goal|end with &seed=1) so each scene is identical on demand — see shots.json.
+//
+// This program hands the entry in: it copies game/ and screenshots/ from beside this file to
+// /output and writes /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';

@@ -1,0 +1,46 @@
+/* style.css — page shell: centers the canvas, keeps its 16:9 shape, dark surround so the pitch pops. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: #060a08;
+  color: #f8f9fa;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+#pitch {
+  display: block;
+  width: min(98vw, calc(98vh * 16 / 9), 1280px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  cursor: crosshair;
+}
+
+.hint {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(248, 249, 250, 0.55);
+  text-align: center;
+}
